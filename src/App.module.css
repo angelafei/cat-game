@@ -1,0 +1,35 @@
+.outer {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  /* justify-content: center; */
+  background: #2a2a2a;
+  flex-direction: 'column';
+}
+
+.gameContainer {
+  width: 100%;
+  max-width: 1024px;
+  min-width: 768px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-image: url('/room.png');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.topSection {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.canvasWrap {
+  flex: 1;
+  position: relative;
+}

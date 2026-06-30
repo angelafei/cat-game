@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+}
+
+:root {
+  /* 顏色 */
+  --color-bg-cream: #F5EFE8;
+  --color-text-primary: #5C4A32;
+  --color-text-secondary: #8A7860;
+  --color-text-muted: #B8956A;
+  --color-card-bg: rgba(255, 255, 255, 0.85);
+
+  /* 狀態顏色 */
+  --color-hunger: #EF9F27;
+  --color-happy: #F0A830;
+  --color-energy: #F5C518;
+  --color-clean: #9B8AE0;
+  --color-danger: #E24B4A;
+
+  /* 尺寸 */
+  --radius-card: 18px;
+  --radius-button: 16px;
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.05);
+  --shadow-hover: 0 6px 16px rgba(0,0,0,0.1);
+}
