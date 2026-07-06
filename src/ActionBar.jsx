@@ -1,4 +1,4 @@
-import { useGameStore } from './useGameStore.jsx'
+import { useGameStore } from './useGameStore.js'
 import styles from './ActionBar.module.css'
 
 export function ActionBar() {

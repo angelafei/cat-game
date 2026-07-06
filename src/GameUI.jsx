@@ -1,4 +1,4 @@
-import { useGameStore } from './useGameStore.jsx'
+import { useGameStore } from './useGameStore.js'
 import styles from './GameUI.module.css'
 
 const STATS = [

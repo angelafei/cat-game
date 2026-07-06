@@ -54,7 +54,7 @@
 
 import { useEffect, useRef } from 'react'
 import { useThree } from '@react-three/fiber'
-import { useGameStore } from './useGameStore.jsx'
+import { useGameStore } from './useGameStore.js'
 
 export function CameraReset() {
   const { action } = useGameStore()

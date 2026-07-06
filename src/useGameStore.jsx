@@ -1,10 +1,12 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
+import { GameContext } from './GameContext.js'
 
-const GameContext = createContext(null)
+// export const GameContext = createContext(null)
 
 export function GameProvider({ children }) {
   const [stats, setStats] = useState({ hunger: 70, happy: 80, energy: 90, clean: 85 })
   const [action, setAction] = useState('idle')
+  const [isAnimating, setIsAnimating] = useState(false)
   const [day, setDay] = useState(1)
   const [log, setLog] = useState('點按鈕開始照顧小橘！')
 
@@ -12,6 +14,7 @@ export function GameProvider({ children }) {
 
   useEffect(() => {
     const timer = setInterval(() => {
+      if (isAnimating) return // 動畫進行中暫停時間流逝
       setStats(s => ({
         hunger: clamp(s.hunger - 4),
         happy:  clamp(s.happy - 2),
@@ -21,15 +24,17 @@ export function GameProvider({ children }) {
       setDay(d => d + 1)
     }, 5000)
     return () => clearInterval(timer)
-  }, [])
+  }, [isAnimating])
 
-  useEffect(() => {
-    if (stats.hunger < 20) setLog('⚠️ 小橘快餓壞了！')
-    else if (stats.happy < 25) setLog('⚠️ 小橘很不開心！')
-    else if (stats.clean < 20) setLog('⚠️ 小橘好髒，快梳毛！')
+  const warningLog = useMemo(() => {
+    if (stats.hunger < 20) return '⚠️ 小橘快餓壞了！'
+    if (stats.happy < 25) return '⚠️ 小橘很不開心！'
+    if (stats.clean < 20) return '⚠️ 小橘好髒，快梳毛！'
+    return null
   }, [stats])
 
   const doAction = useCallback((name, statChanges, duration, message) => {
+    if (isAnimating) return   // 動畫中不能觸發新動作
     if (action === 'sleep' && name !== 'sleep') {
       setLog('貓咪在睡覺，先叫醒牠！')
       return
@@ -40,9 +45,19 @@ export function GameProvider({ children }) {
       return next
     })
     setAction(name)
+    setIsAnimating(true)   // 動畫開始，鎖住按鈕
     setLog(message)
-    setTimeout(() => setAction('idle'), duration)
-  }, [action])
+    setTimeout(() => {
+      // 動畫結束才更新數值
+      setStats(s => {
+        const next = { ...s }
+        Object.entries(statChanges).forEach(([k, v]) => { next[k] = clamp(s[k] + v) })
+        return next
+      })
+      setAction('idle')
+      setIsAnimating(false)                    // 解鎖按鈕
+    }, duration)
+  }, [action, isAnimating])
 
   const feed  = () => {
     if (stats.hunger >= 95) { setLog('小橘已經吃很飽了！'); return }
@@ -55,6 +70,7 @@ export function GameProvider({ children }) {
   const groom = () => doAction('groom', { clean: 32, happy: 8 }, 2000, '幫小橘梳毛！清潔 +32')
   const sleep = useCallback(() => {
     if (action === 'sleep') {
+      if (isAnimating) return     // 動畫中不能觸發
       setStats(s => ({ ...s, energy: clamp(s.energy + 35) }))
       setAction('idle')
       setLog('小橘睡醒了！體力 +35')
@@ -62,16 +78,20 @@ export function GameProvider({ children }) {
       setAction('sleep')
       setLog('小橘去睡覺了 zzz')
     }
-  }, [action])
+  }, [action, isAnimating])
 
   return (
-    <GameContext.Provider value={{ stats, action, day, log, feed, play, groom, sleep }}>
+    <GameContext.Provider value={{
+      stats, action, isAnimating, day,
+      log: warningLog || log,   // 警告優先，沒警告才顯示動作訊息
+      feed, play, groom, sleep
+    }}>
       {children}
     </GameContext.Provider>
   )
 }
 
-// 所有元件都用這個 hook 取得同一份狀態
-export function useGameStore() {
-  return useContext(GameContext)
-}
+// // 所有元件都用這個 hook 取得同一份狀態
+// export function useGameStore() {
+//   return useContext(GameContext)
+// }

@@ -1,10 +1,11 @@
+import { Suspense } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { OrbitControls, Environment } from '@react-three/drei'
+import { OrbitControls, Environment, useProgress } from '@react-three/drei'
 import { CatModel } from './CatModel'
 import { CombModel } from './CombModel'
 import { GameUI } from './GameUI'
 import { ActionBar } from './ActionBar'
-import { useGameStore } from './useGameStore'
+import { useGameStore } from './useGameStore.js'
 import { SnackModel } from './SnackModel'
 import { SleepModel } from './SleepModel'
 import { CameraReset } from './CameraReset'
@@ -26,6 +27,32 @@ import styles from './App.module.css'
 //   return null  // 先不顯示，只量大小
 // }
 
+// Loading 元件，放在 Canvas 裡面
+function LoadingOverlay() {
+  const { progress, active } = useProgress()
+  if (!active) return null  // 載入完成就消失
+
+  return (
+    <div className={styles.loadingOverlay}>
+      <div className={styles.card}>
+        <div className={styles.emoji}>🐱</div>
+        <div className={styles.title}>
+          小橘準備中
+        </div>
+        <div className={styles.barTrack}>
+          <div 
+            className={styles.barFill}
+            style={{ width: `${progress}%`}} 
+          />
+        </div>
+        <div className={styles.percent}>
+          {Math.round(progress)}%
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function App() {
   const { action } = useGameStore()
   // const controlsRef = useRef()
@@ -41,7 +68,8 @@ export default function App() {
     <div className={styles.outer}>
       {/* 遊戲本體：限制寬度 768~1024px */}
       <div className={styles.gameContainer}>
-      {/* 上半：3D 場景 + 左側面板 */}
+      <LoadingOverlay />
+        {/* 上半：3D 場景 + 左側面板 */}
         <div className={styles.topSection}>
 
           {/* 左側面板（換到左邊了）*/}
@@ -54,11 +82,15 @@ export default function App() {
               <ambientLight intensity={1.5} />
               <directionalLight position={[3, 5, 3]} intensity={2} />
               <Environment preset="sunset" />
-              <CatModel action={action} />
-              <SnackModel />
-              <CombModel />
-              <SleepModel />
-              {/* <CombDebug /> */}
+              
+              <Suspense fallback={null}>
+                <CatModel action={action} />
+                <SnackModel />
+                <CombModel />
+                <SleepModel />
+                {/* <CombDebug /> */}
+              </Suspense>
+
               <CameraReset />
               <OrbitControls
                 enablePan={false}

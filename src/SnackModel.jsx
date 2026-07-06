@@ -1,7 +1,7 @@
 import { useRef, useEffect } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useGameStore } from './useGameStore.jsx'
+import { useGameStore } from './useGameStore.js'
 
 export function SnackModel() {
   const { action } = useGameStore()

@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { GameProvider } from './useGameStore'
+import { GameProvider } from './useGameStore.jsx'
 import App from './App'
 import './styles/theme.css'
 
