@@ -3,18 +3,19 @@ import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useGameStore } from './useGameStore.js'
 
-export function CombModel() {
-  const { action } = useGameStore()
-  const group = useRef()
-  const { scene } = useGLTF('/comb.glb')
-  const progress = useRef(-1)
-
   // 你調好的基準位置和角度
   const BASE = {
     posX: 0.48, posY: 1.67, posZ: -0.14,
     rotX: -0.23, rotY: -1.58, rotZ: -0.3,
     scale: 0.32
   }
+
+
+export function CombModel() {
+  const { action } = useGameStore()
+  const group = useRef()
+  const { scene } = useGLTF('/comb.glb')
+  const progress = useRef(-1)
 
   useEffect(() => {
     if (action === 'groom') {

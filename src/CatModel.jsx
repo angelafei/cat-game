@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
+import { CAT_CENTER_Y, CAT_SCALE } from './sceneLayout.js'
 
 export function CatModel({ action }) {
   const group = useRef()
@@ -16,6 +17,8 @@ export function CatModel({ action }) {
     if (action === 'sleep') return  // 睡覺時不用跑其他動畫
 
     const t = state.clock.elapsedTime
+    group.current.scale.y = 1
+    group.current.rotation.x = 0
 
     // 每個動作對應不同的程式動畫
     if (action === 'play') {
@@ -33,17 +36,20 @@ export function CatModel({ action }) {
       // idle：輕微呼吸起伏
       group.current.rotation.z = 0
       group.current.rotation.x = 0
-      group.current.position.y = Math.sin(t * 1.5) * 0.02
+      group.current.position.y = 0
+      group.current.scale.y = 1 + Math.sin(t * 1.5) * 0.004
     }
   })
 
   return (
+    <group position={[0, CAT_CENTER_Y - CAT_SCALE, 0]}>
     <group ref={group}>
         <primitive
             object={scene}
-            scale={0.8}                // 你的模型大小剛好，不需要縮放
-            position={[0, 1.5, 0]}  // 往下移一點，讓貓咪站在格線上
+            scale={CAT_SCALE}                // 你的模型大小剛好，不需要縮放
+            position={[0, CAT_SCALE, 0]}  // 往下移一點，讓貓咪站在格線上
         />
+    </group>
     </group>
   )
 }

@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local, untouched source models retained for lossless verification
+.model-originals/

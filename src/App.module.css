@@ -1,92 +1,38 @@
-.loadingOverlay {
-  position: absolute;
-  inset: 0;    /* 撐滿整個 gameContainer*/
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(245, 235, 220, 0.92);
-  backdrop-filter: blur(8px);
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 28px 36px;
-  background: var(--color-card-bg);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  min-width: 200px;
-}
-
-.emoji {
-  font-size: 40px;
-  line-height: 1;
-}
-
-.title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--color-text-primary);
-}
-
-.barTrack {
-  width: 100%;
-  height: 6px;
-  background: rgba(184, 149, 106, 0.2);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.barFill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--color-hunger), #F0C060);
-  border-radius: 3px;
-  transition: width 0.4s ease;
-}
-
-.percent {
-  font-size: 12px;
-  color: var(--color-text-muted);
-}
-
-
-
-
-.outer {
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  /* justify-content: center; */
-  background: #2a2a2a;
-  flex-direction: 'column';
-}
-
-.gameContainer {
-  width: 100%;
-  max-width: 1024px;
-  min-width: 768px;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  background-image: url('/room.png');
-  background-size: cover;
-  background-position: center;
-  overflow: hidden;
-  margin: 0 auto;
-}
-
-.topSection {
-  flex: 1;
-  display: flex;
-  overflow: hidden;
-  min-height: 0;
-}
-
-.canvasWrap {
-  flex: 1;
-  position: relative;
+.outer { width: 100%; min-height: 100dvh; background: #e8dfd2; }
+.gameContainer { width: 100%; max-width: 1120px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; background: #f2e9dc; box-shadow: 0 0 70px #78624a18; }
+.header { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; background: #fbf7ef; border-bottom: 1px solid #fff9; }
+.header h1 { margin: 0; font-size: 21px; letter-spacing: .06em; }
+.header p { margin: 5px 0 0; font-size: 11px; letter-spacing: .04em; color: var(--color-text-secondary); }
+.help summary { list-style: none; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; padding: 8px 0 8px 12px; }
+.help summary::-webkit-details-marker { display: none; }
+.help summary span { border: 1px solid #beae98; border-radius: 50%; width: 21px; height: 21px; display: grid; place-items: center; font-size: 12px; }
+.helpCard { position: absolute; top: calc(100% - 4px); right: 20px; width: min(320px,calc(100vw - 32px)); padding: 22px; border: 1px solid #e3d4bf; border-radius: 18px; box-shadow: 0 12px 36px #533b2826; background: #fffaf2; font-size: 13px; line-height: 1.7; }
+.helpCard p { font-size: 12px; margin-top: 12px; }
+.helpCard small { display: block; margin-top: 16px; padding-top: 12px; border-top: 1px solid #e8dccb; color: var(--color-text-secondary); font-size: 11px; }
+.topSection { flex: 1; display: flex; min-height: 440px; }
+.canvasWrap { flex: 1; position: relative; min-width: 0; min-height: 440px; background: url('/room-cozy-v2.png') center / cover; overflow: hidden; }
+.resetView { position: absolute; top: 18px; right: 20px; padding: 8px 12px; min-height: 36px; border: 1px solid #fff9; border-radius: 20px; color: var(--color-text-primary); background: #fffbf0de; cursor: pointer; font-size: 11px; box-shadow: 0 2px 6px #513b2710; }
+.resetView span { font-size: 16px; margin-right: 3px; }
+.resetView:hover:not(:disabled) { background: #fffaf0; }
+.resetView:disabled { opacity: .5; cursor: not-allowed; }
+.resetView:focus-visible, .help summary:focus-visible, .sceneError button:focus-visible { outline: 3px solid #92652e; outline-offset: 3px; }
+.sceneHint { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 7px 12px; border-radius: 20px; background: #fffaf0c9; color: var(--color-text-primary); font-size: 11px; pointer-events: none; }
+.sceneError { padding: 24px; color: var(--color-text-primary); background: #fff5e6; margin: 20px; border-radius: 16px; }
+.sceneError button { padding: 10px 18px; cursor: pointer; border: 1px solid #d3a36c; border-radius: 10px; background: #fffaf0; color: inherit; }
+.loadingOverlay { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: #f5ebdcec; backdrop-filter: blur(8px); }
+.card { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px; margin: 12px; background: var(--color-card-bg); border-radius: var(--radius-card); box-shadow: var(--shadow-card); max-width: calc(100% - 24px); }
+.emoji { font-size: 40px; line-height: 1; }
+.title { font-size: 15px; font-weight: 600; }
+.barTrack { width: 100%; height: 6px; background: #b8956a33; border-radius: 3px; overflow: hidden; }
+.barFill { height: 100%; background: #d8a154; transition: width .4s ease; }
+.percent { font-size: 11px; color: var(--color-text-secondary); text-align: center; }
+@media (max-width: 600px) {
+  .header { padding: 12px 16px; }
+  .header h1 { font-size: 18px; }
+  .header p { font-size: 10px; }
+  .help summary { font-size: 11px; gap: 5px; }
+  .topSection { flex-direction: column; min-height: 0; }
+  .canvasWrap { flex: 1; min-height: 260px; height: 38dvh; }
+  .resetView { top: 10px; right: 14px; padding: 6px 10px; font-size: 10px; }
+  .sceneHint { font-size: 10px; bottom: 10px; }
 }

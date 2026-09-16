@@ -1,56 +1,33 @@
 import { useGameStore } from './useGameStore.js'
+import { ACTIONS } from './gameState.js'
 import styles from './ActionBar.module.css'
 
 export function ActionBar() {
-  const { feed, play, groom, sleep, action, log } = useGameStore()
-  const fns = { feed, play, groom, sleep }
-
+  const { feed, play, groom, sleep, action, isAnimating, log, warning, saveStatus } = useGameStore()
   const isSleeping = action === 'sleep'
-
-  const BUTTONS = [
-  { label: '餵食', desc: '補充飽足度', fn: 'feed', emoji: '🍗' },
-  { label: '玩耍', desc: '消耗體力與清潔度', fn: 'play', emoji: '🧶' },
-  { label: '梳毛', desc: '提升清潔值', fn: 'groom', emoji: '✨' },
-  isSleeping
-      ? { label: '叫醒', desc: '結束睡眠', fn: 'sleep', emoji: '⏰' }
-      : { label: '睡覺', desc: '恢復體力', fn: 'sleep', emoji: '💤' },
-]
-
-  return (
-    <div className={styles.bar}>
-      {/* 提示文字 */}
-      <div className={styles.tips}>
-        💡 {log || '記得均衡照顧小橘，牠會更開心喔！'}
+  const buttons = [
+    { id: 'eat', label: '餵食', activeLabel: '吃點心中', desc: '飽足 +28 · 快樂 +5', short: '飽足 +28', onClick: feed, emoji: '🍗' },
+    { id: 'play', label: '玩耍', activeLabel: '玩耍中', desc: '快樂 +22 · 體力 −22', short: '快樂 +22', detail: '快樂 +22、體力 −22、飽足 −12、清潔 −10；需要 22 點體力', onClick: play, emoji: '🧶' },
+    { id: 'groom', label: '梳毛', activeLabel: '梳毛中', desc: '清潔 +32 · 快樂 +8', short: '清潔 +32', onClick: groom, emoji: '✨' },
+    { id: 'sleep', label: isSleeping ? '叫醒' : '睡覺', desc: isSleeping ? '睡飽了就起床吧' : '每 5 秒體力 +7', short: isSleeping ? '結束休息' : '恢復體力', onClick: sleep, emoji: isSleeping ? '☀️' : '🌙' },
+  ]
+  return <section className={styles.bar} aria-label="照顧小橘">
+    <div className={styles.feedback}>
+      <div className={styles.tips} role="status" aria-live="polite"><span aria-hidden="true">{isAnimating ? '🐾' : isSleeping ? '💤' : '💬'}</span> {log}</div>
+      <div className={styles.progressSlot}>
+        {isAnimating && <div key={action} className={styles.progress} style={{ '--duration': `${ACTIONS[action].duration}ms` }} aria-hidden="true" />}
       </div>
-
-      {/* 四個大卡片 */}
-      <div className={styles.grid}>
-        {BUTTONS.map(({ label, desc, fn, emoji }) => (
-          <button
-            key={fn}
-            onClick={fns[fn]}
-            className={styles.btn}
-            onMouseEnter={e => {
-              e.currentTarget.style.transform = 'translateY(-2px)'
-              e.currentTarget.style.boxShadow = '0 6px 16px rgba(0,0,0,0.1)'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.transform = 'translateY(0)'
-              e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.06)'
-            }}
-            onMouseDown={e => {
-              e.currentTarget.style.transform = 'scale(0.97)'
-            }}
-            onMouseUp={e => {
-              e.currentTarget.style.transform = 'translateY(-2px)'
-            }}
-          >
-            <div className={styles.emoji}>{emoji}</div>
-            <div className={styles.label}>{label}</div>
-            <div className={styles.desc}>{desc}</div>
-          </button>
-        ))}
-      </div>
+      <p className={styles.warning}>{isAnimating ? '稍等一下，小橘正享受你的陪伴' : isSleeping ? '休息時體力會慢慢恢復，隨時可以叫醒牠' : warning ? `💡 ${warning}` : '選一件小事，陪小橘度過今天'}</p>
     </div>
-  )
+    <div className={styles.grid}>
+      {buttons.map(({ id, label, activeLabel, desc, short, detail, onClick, emoji }) => <button key={id}
+        type="button" onClick={onClick} disabled={isAnimating || (isSleeping && id !== 'sleep')}
+        data-active={action === id} className={styles.btn} title={detail || desc} aria-label={`${label}：${detail || desc}`}>
+        <span className={styles.emoji} aria-hidden="true">{emoji}</span>
+        <span className={styles.label}>{isAnimating && action === id ? activeLabel : label}</span>
+        <span className={styles.desc}>{desc}</span><span className={styles.shortDesc}>{short}</span>
+      </button>)}
+    </div>
+    <div className={styles.footer}><span>{saveStatus.includes('無法') ? '⚠ ' : '✓ '}{saveStatus}</span><span>切換分頁時暫停消耗</span></div>
+  </section>
 }

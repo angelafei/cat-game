@@ -6,8 +6,8 @@ body {
   /* 顏色 */
   --color-bg-cream: #F5EFE8;
   --color-text-primary: #5C4A32;
-  --color-text-secondary: #8A7860;
-  --color-text-muted: #B8956A;
+  --color-text-secondary: #76644F;
+  --color-text-muted: #83715D;
   --color-card-bg: rgba(255, 255, 255, 0.85);
 
   /* 狀態顏色 */
@@ -22,4 +22,10 @@ body {
   --radius-button: 16px;
   --shadow-card: 0 2px 8px rgba(0,0,0,0.05);
   --shadow-hover: 0 6px 16px rgba(0,0,0,0.1);
+}
+* { box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--color-text-primary); }
+button { font: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
 }

@@ -2,6 +2,7 @@ import { useRef, useEffect } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useGameStore } from './useGameStore.js'
+import { RUG_TOP, SLEEP_CENTER_Y } from './sceneLayout.js'
 
 export function SleepModel() {
   const { action } = useGameStore()
@@ -22,8 +23,10 @@ export function SleepModel() {
   })
 
   return (
-    <group ref={group} visible={false} position={[0, 1.5, 0]}>
-      <primitive object={scene} />
+    <group position={[0, RUG_TOP, 0]}>
+      <group ref={group} visible={false}>
+        <primitive object={scene} position={[0, SLEEP_CENTER_Y - RUG_TOP, 0]} />
+      </group>
     </group>
   )
 }

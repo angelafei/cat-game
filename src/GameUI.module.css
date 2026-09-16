@@ -1,85 +1,31 @@
-.panel {
-  width: 220px;
-  flex-shrink: 0;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  position: absolute;
-}
-
-.card {
-  background: var(--color-card-bg);
-  border-radius: var(--radius-card);
-  padding: 16px;
-  box-shadow: var(--shadow-card);
-}
-
-.nameRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.catName {
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--color-text-primary);
-}
-
-.dayBadge {
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--color-text-muted);
-  background: rgba(184, 149, 106, 0.12);
-  border-radius: 8px;
-  padding: 4px 10px;
-  display: inline-block;
-}
-
-.statRow {
-  margin-bottom: 14px;
-}
-
-.statHeader {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 6px;
-}
-
-.statLabel {
-  font-size: 13px;
-  color: var(--color-text-primary);
-  flex: 1;
-}
-
-.statValue {
-  font-size: 13px;
-  color: var(--color-text-secondary);
-  font-weight: 500;
-}
-
-.barTrack {
-  height: 8px;
-  background: rgba(0,0,0,0.06);
-  border-radius: 4px;
-}
-
-.barFill {
-  height: 100%;
-  border-radius: 4px;
-  transition: width 0.4s, background 0.3s;
-}
-
-.moodRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.moodText {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--color-text-primary);
+.panel { width: 230px; flex-shrink: 0; padding: 22px 0 22px 22px; display: flex; flex-direction: column; gap: 12px; z-index: 1; }
+.identity, .stats { background: var(--color-card-bg); border: 1px solid rgba(255,255,255,.7); border-radius: 20px; padding: 18px; box-shadow: var(--shadow-card); backdrop-filter: blur(10px); }
+.eyebrow { font-size: 11px; color: var(--color-text-secondary); letter-spacing: .04em; }
+.identity h2 { margin: 7px 0 10px; display: flex; align-items: center; gap: 10px; font-size: 25px; letter-spacing: .04em; }
+.stage { font-size: 10px; font-weight: 500; background: #efe7d9; border-radius: 6px; padding: 4px 7px; }
+.dayBadge { font-size: 12px; color: var(--color-text-secondary); }
+.dayBadge strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.mood { margin-top: 15px; padding-top: 12px; border-top: 1px solid #e9dfd0; display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.mood span { font-size: 22px; }
+.stats { display: flex; flex-direction: column; gap: 22px; }
+.statHeader { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.statLabel { font-size: 12px; }
+.statValue { margin-left: auto; font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.statValue small { font-size: 10px; font-weight: 400; margin-left: 2px; color: var(--color-text-secondary); }
+.low { font-size: 9px; color: #963F2B; background: #fae6dc; padding: 2px 4px; border-radius: 4px; }
+.barTrack { height: 7px; background: #ebe4d9; border-radius: 8px; overflow: hidden; }
+.barFill { height: 100%; border-radius: inherit; transition: width .4s ease, background .3s; }
+@media (max-width: 600px) {
+  .panel { width: 100%; padding: 12px 14px 0; gap: 10px; }
+  .identity { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 14px; border-radius: 16px; }
+  .eyebrow { display: none; }
+  .identity h2 { margin: 0; font-size: 21px; gap: 7px; }
+  .dayBadge { font-size: 11px; }
+  .mood { margin: 0 0 0 auto; padding: 0; border: 0; font-size: 11px; gap: 4px; }
+  .mood span { font-size: 18px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; padding: 14px; border-radius: 16px; }
+  .statHeader { margin-bottom: 5px; gap: 4px; }
+  .statValue { font-size: 13px; }
+  .low { font-size: 8px; }
+  .barTrack { height: 6px; }
 }
